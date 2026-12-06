@@ -1,0 +1,1110 @@
+:root {
+  --white:          #FFFFFF; 
+  --pale-blue:      #F0F6FF;
+  --blue:           #E3EEFF;
+  --black-grey:     #0F1114;
+  --coursera-blue:  #0051C6;
+  --dark-grey:      #656F85;
+  --light-grey:     #778DAB;
+  --lavender:       #C9BDF3;
+  --purple-text:    #5C307F;
+  --red-text:       #BB5E64;
+  --light-red:      #FAD2D8;
+  --black-text:     #1a1c1e;
+
+  --sans:  system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+}
+
+img { max-width: 100%; display: block; }
+
+a {text-decoration: none; } 
+
+ul{
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+  margin: 0px;
+}
+
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--black-text);
+  background: var(--white);
+  position: relative;
+}
+
+.logo { 
+  height: 18px; 
+  margin: 0px;
+  object-fit: contain; 
+  width: auto; }
+
+nav{
+  border-bottom: .5px solid rgb(from var(--light-grey) r g b / 40%);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
+  height: 65px;
+ position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-left{
+  display: flex;
+  flex-direction: row;
+  gap: 0rem;
+  align-items: center;
+  margin-left: 100px;
+}
+
+.nav-links a{
+  padding: 0rem;
+  margin-right: .8rem;
+  font-size: .9rem;
+  font-weight: 400;
+  color: var(--dark-grey);
+}
+
+.nav-icons{
+  display: flex;
+  gap: 1rem;
+  margin-left: auto;
+  margin-right: 100px;
+  color: var(--dark-grey);
+}
+
+.nav-icons i{
+  font-size: 1.2rem;
+  color: var(--dark-grey);
+}
+
+.search-bar{
+  margin-left: 30px;
+  border: 1px solid rgb(from var(--dark-grey) r g b / 40%);
+  border-radius: 20px;
+  overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+#text-bar{
+  border: none;
+  padding: 15px;
+  height: 2.6rem;
+  width: 370px;
+  color: var(--light-grey);
+  font-size: 1rem;
+  color: var(--black-text);
+  outline: none;
+}
+
+form button{
+  border-radius: 30px;
+  border: none;
+  color: var(--white);
+  background-color: var(--coursera-blue);
+  padding: 10px 12px;
+  margin-right: 4px ;
+}
+
+.greeting{
+  background-color: var(--pale-blue);
+  font-family: var(--sans);
+  font-size: 24px;
+  font-weight: 600;
+  padding: 1.5rem 6.5rem;
+}
+
+.section-heading{
+  font-size: 1.5rem;
+  color: var(--black-text);
+  font-weight: 700;
+}
+
+main{
+  margin: 0px 100px;
+}
+
+#AI{
+  margin-top: 2rem;
+  background-color: var(--black-grey);
+  border-radius: 30px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 270px;
+  padding: 0rem 1rem;
+}
+
+#AI article{
+  color: var(--white);
+  margin: 0rem 2rem;
+}
+
+.AI-courses{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .5rem;
+}
+.card1{
+  background-color: var(--white);
+  border-radius: 20px;
+  margin: .5rem .5rem;
+  width: 90%;
+  max-width: 340px;
+  height: 220px;
+  padding: .5rem;
+}
+
+.card1 img{
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: .5rem;
+  border-radius: 1rem;
+}
+
+.card3 .heading , .card3 .description {
+  min-height: 0rem;
+  margin: 0;
+}
+
+.heading{
+  margin-top: 0rem;
+  font-size: .9rem;
+  color: var(--black-text);
+  font-weight: 600;
+  margin-left: .5rem;
+  line-height: 1.2rem;
+  min-height: 3rem;
+}
+
+.description{
+  margin-left: .5rem;
+  font-size: .75rem;
+  color: var(--light-grey);
+}
+
+#Google{
+  margin-top: 2rem;
+}
+
+.Google-courses{
+  margin-top: .8rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .5rem;
+}
+
+.card2{
+  border-radius: 20px;
+  padding: .5rem;
+  width: 90%;
+  height: 300px;
+  border: 1px solid rgb(from var(--dark-grey) r g b / 60%);
+}
+
+.company-logo{
+  height: 40px;
+  width: 40px;
+  display: inline;
+  border-radius: .5rem;
+  border: 1px solid rgb(from var(--dark-grey) r g b / 60%);
+}
+
+.Course-thumbnail{
+  border-radius: 1.3rem;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.card2 article{
+  margin: 0rem .5rem;
+  line-height: 0rem;
+}
+
+.provider1{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: .4rem;
+  margin-top: 0rem;
+  height: 50px;
+}
+
+.provider h6{
+  font-size: .9rem;
+  color: var(--black-text);
+  font-weight: 400;
+}
+
+.section-heading{
+  margin-top: 2rem;
+}
+
+.purple-category{
+  border-radius: 1.5rem;
+  font-size: .8rem;
+  font-weight: 500;
+  margin-left: .5rem;
+  color: var(--purple-text);
+  background-color: var(--lavender);
+  width: 7.5rem;
+  height: 1.3rem;
+  margin-top: 1.3rem;
+  display: flex;
+  flex-direction: row;
+  padding-left: .5rem;
+  align-items: center;
+}
+
+#red-category{
+  color: var(--red-text);
+  background-color: var(--light-red);
+  gap: .2rem;
+}
+
+#no-category{
+  font-size: .8rem;
+  font-weight: 500;
+  margin-left: .5rem;
+  margin-top: 1.3rem;
+  padding-top: .5rem;
+}
+
+#Trending{
+  margin-top: .5rem;
+}
+
+.blue-squares{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 1.2rem;
+  gap: 1rem;
+  width: 100%;
+
+}
+
+.blue-square{
+  display: flex;
+  flex-direction: column;
+  background-color: var(--blue);
+  width: 33%;
+  border-radius: .9rem;
+  padding: 1rem .5rem;
+}
+
+.cards{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.card3{
+  background-color: var(--white);
+  height: auto;
+  min-height: 80px;
+  width: 95%;
+  margin: 0.1rem 0.5rem;
+  border-radius: 12.5px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.heading2{
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--black-text);
+  line-height: normal;
+  margin-left: .5rem;
+  margin-bottom: .5rem;
+}
+
+.provider2{
+  display: flex;
+  flex-direction: row;
+  gap: .5rem;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0;
+}
+
+.provider2 h6{
+  font-size: .9rem;
+  font-weight: 400;
+  color: var(--light-grey);
+}
+
+.card3 article {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    line-height: 1.3;
+    margin-top: .5rem;
+}
+
+.small-logo {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  border-radius: 4px;
+  border: 1px solid rgb(from var(--dark-grey) r g b / 60%);
+}
+
+.card3 > img{
+  height: 70px;
+  margin: .5rem;
+  border-radius: 10px;
+}
+
+#Resources{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+#Resources video{
+  margin-top: 1rem;
+  height: 300px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.podcast{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 2rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.podcast article{
+  display: flex;
+  color: var(--black-text);
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+.podcast article h3{
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: .5rem;
+}
+
+.podcast article p{
+  font-size: .9rem;
+  font-weight: 400;
+  margin-bottom: 2rem;
+}
+
+.blue-filled-btn{
+  color: var(--white);
+  border-radius: .5rem;
+  width: fit-content;
+  padding: .4rem .8rem;
+  display: inline;
+  background-color: var(--coursera-blue);
+}
+
+.audio{
+  width: 40%;
+  background-color: var(--black-grey);
+  border-radius: 1.5rem;
+  margin-right: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0rem;
+}
+
+audio{
+  width: 100%;
+  filter: invert(1);
+}
+
+.provider3{
+  display: flex;
+  flex-direction: row;
+  padding: 0.5rem;
+  gap: 1rem;
+  align-items: center;
+}
+
+.provider3 img{
+  border-radius: 1rem;
+  height: 100px;
+  flex-shrink: 0;
+}
+
+.provider3 h6{
+  color: var(--white);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: .5rem;
+}
+
+.provider3 p{
+  font-size: .9rem;
+  font-weight: 400;
+  color: var(--white);
+}
+
+#discount-offers{
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  justify-content: flex-start;
+  margin-bottom: 3rem;
+}
+
+.offers{
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+}
+
+.offer{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 50%;
+  border-radius: 20px;
+}
+
+.offer img{
+  height: 200px;
+  border-radius: 20px;
+}
+
+#offer1{
+  background-color: var(--coursera-blue);
+}
+
+#offer1 p{
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--white);
+  margin: .5rem 0rem ;
+}
+
+#offer1 h3{
+  font-size: 1.6rem;
+  color: var(--white);
+  margin-top: 1rem;
+  margin: 0rem;
+}
+
+.white-filled-btn{
+  background-color: var(--white);
+  border-radius: .5rem;
+  border: 2px solid var(--coursera-blue);
+  color: var(--coursera-blue);
+  font-weight: 500;
+  margin-top: 1rem;
+  display: inline-block; 
+  width: auto;           
+  height: auto;
+  padding: .4rem .8rem;       
+}
+
+#offer2{
+  background-color: var(--pale-blue);
+}
+
+.offer article{
+  margin-left: 1.5rem;
+  margin-top: 1rem;
+}
+
+.outline-btn{
+  display: inline-block; 
+  width: auto;           
+  height: auto;     
+  background-color: var(--white);
+  color: var(--coursera-blue);
+  border-radius: .5rem;
+  border: 1px solid var(--coursera-blue);
+  margin-top: 1rem;
+  padding: .4rem .8rem;
+}
+
+#offer2 p{
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--black-text);
+  margin: .5rem 0rem ;
+}
+
+#thin{
+  font-weight: 400;
+  display: inline;
+}
+
+#thick{
+  font-weight: 700;
+  display: inline;
+}
+
+#offer2 h3{
+  font-size: 1.6rem;
+  color: var(--coursera-blue);
+}
+
+
+footer{
+  border-top: 1px solid rgb(from var(--dark-grey) r g b / 40%);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0rem;
+}
+
+footer p{
+  margin-left: 100px;
+  color: var(--light-grey);
+  font-size: .8rem;
+}
+
+.social-links{
+  margin-right: 100px;
+  gap: 1rem;
+}
+
+.social-links i{
+  font-size: 1.2rem;
+  color: var(--black-grey);
+}
+
+
+
+/*RESPONSIVE TABLET*/
+@media (max-width: 768px) {
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Greeting */
+  .greeting {
+    padding: 1rem 2rem;
+    font-size: 1.15rem;
+  }
+
+  .greeting h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  main {
+    margin: 0 2rem;
+  }
+
+  /* General headings */
+  .section-heading {
+    font-size: 1.3rem;
+    margin-top: 1.5rem;
+  }
+
+  .heading {
+    font-size: 0.85rem;
+    line-height: 1.15rem;
+    min-height: 2.3rem;
+  }
+
+  .description {
+    font-size: 0.7rem;
+  }
+
+  /* AI section */
+  #AI {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    width: 100%;
+    padding: 1rem 0;
+    align-items: center;
+  }
+
+  #AI article {
+    margin: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 1rem;
+  }
+
+  #AI article h3 {
+    font-size: 1.6rem;
+  }
+
+  #AI article p {
+    font-size: 0.85rem;
+  }
+
+  #AI article a {
+    font-size: 0.8rem;
+  }
+
+  .AI-courses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.card1 {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  margin: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: .5rem;
+}
+
+.card1 img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  box-sizing: border-box;
+  border-radius: 10%;
+  margin: 0;
+  margin-bottom: .5rem;
+}
+
+  /* Google courses */
+  .Google-courses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  }
+
+  .card2 {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    margin: 0;
+    padding: 0.5rem;
+    box-sizing: border-box;
+  }
+
+  .Course-thumbnail {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  box-sizing: border-box;
+  border-radius: 10%;
+  margin-bottom: 0.5rem;
+  padding: 0;
+}
+
+  .company-logo {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .provider1 {
+    height: auto;
+    gap: 0.4rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .provider1 h6 {
+    font-size: 0.75rem;
+  }
+
+  .card2 article {
+    line-height: 1.3;
+  }
+
+  .card2 .description {
+    font-size: 0.7rem;
+  }
+
+  .purple-category {
+    font-size: 0.65rem;
+    margin-top: 0.6rem;
+    height: 1.2rem;
+    width: fit-content;
+    padding: 0 0.5rem;
+  }
+
+  #no-category {
+    font-size: 0.7rem;
+    margin-top: 0.5rem;
+    padding-top: 0;
+  }
+
+  /* Trending */
+  .blue-squares {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+
+  .blue-square {
+    width: auto;
+    padding: 0.75rem 0.5rem;
+    min-width: 0;
+  }
+
+  .heading2 {
+    font-size: 0.9rem;
+  }
+
+  .cards {
+    gap: 0.6rem;
+  }
+
+  .card3 {
+    width: 100%;
+    height: auto;
+    min-height: 5.5rem;
+    margin: 0;
+    align-items: center;
+  }
+
+  .card3 > img {
+    width: 4.5rem;
+    height: 4rem;
+    object-fit: cover;
+    flex-shrink: 0;
+    margin: 0.4rem;
+  }
+
+  .card3 article {
+    min-width: 0;
+    margin: 0.4rem 0.25rem;
+    gap: 0.25rem;
+  }
+
+  .card3 .heading {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .card3 .description {
+    font-size: 0.65rem;
+    margin: 0;
+  }
+
+  .provider2 {
+    gap: 0.3rem;
+  }
+
+  .provider2 h6 {
+    font-size: 0.7rem;
+  }
+
+  .small-logo {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  /* Resources */
+  #Resources video {
+    height: 14rem;
+  }
+
+  .podcast {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .podcast article h3 {
+    font-size: 1.5rem;
+  }
+
+  .podcast article p {
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .blue-filled-btn {
+    font-size: 0.8rem;
+  }
+
+  .audio {
+    width: 100%;
+    margin: 0;
+  }
+
+  .provider3 img {
+    width: 5rem;
+    height: 5rem;
+    object-fit: cover;
+  }
+
+  .provider3 h6 {
+    font-size: 0.9rem;
+  }
+
+  .provider3 p {
+    font-size: 0.75rem;
+  }
+
+  /* Offers */
+  .offers {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .offer {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .offer img {
+    height: 10rem;
+    object-fit: contain;
+    align-self: flex-end;
+  }
+
+  .offer article {
+    margin: 1rem;
+  }
+
+  .offer h3 {
+    font-size: 1.3rem !important;
+  }
+
+  .offer p {
+    font-size: 0.9rem !important;
+  }
+
+  /* Footer */
+  footer {
+    padding: 1rem 2rem;
+  }
+
+  footer p {
+    margin-left: 0;
+    font-size: 0.7rem;
+  }
+
+  .social-links {
+    margin-right: 0;
+    gap: 0.6rem;
+  }
+
+  .social-links i {
+    font-size: 0.9rem;
+  }
+
+}
+
+
+/*RESPONSIVE MOBILE*/
+@media (max-width: 375px) {
+  html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden; /* Prevents horizontal scroll while you fix the overflowing child */
+  }
+  main{
+  margin: 0px 20px;
+  }
+  #AI{
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    width: 100%;
+    padding: 0;
+    align-items: center;
+  }
+  .intro-text{
+    height: 100px;
+    padding-top: 1.5rem;
+  }
+  .intro-text p{
+    display: inline;
+    margin-right: 20px;
+    margin-top: 1rem;
+  }
+  .AI-courses{
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 90%;
+    place-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    margin-top: 1rem;
+  }
+  .card1 {
+    max-width: 250px;
+  }
+  .card1 img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      margin-bottom: .5rem;
+  }
+  #Google{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow-wrap: contain;
+  }
+  .Google-courses{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    column-gap: 1rem;
+    padding: 0;
+  }
+  .card2{
+    width: 100%;
+    height: 330px;
+    margin: 0;
+  }
+  .Course-thumbnail{
+    width: 95%;
+    height: auto;
+    object-fit: cover;
+  }
+  #Trending{
+    display: flex;
+    flex-direction: column;
+  }
+  .blue-squares{
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    width: 100%;
+    gap: 1rem;
+  }
+  .blue-square{
+    width: 95%;
+  }
+  .card3{
+    overflow: hidden;
+  }
+  .podcast{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .audio{
+    width: 100%;
+  }
+  .offers{
+    display: flex;
+    flex-direction: column;
+  }
+  .offer{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .offer img{
+    width: 100%;
+    height: auto;
+  }
+  footer{
+    width: 100%;
+  }
+}
+
+
+
+
+
+/* Beginner Courses */
+#beginner-courses {
+    padding: 30px;
+}
+
+#beginner-courses .cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+#beginner-courses .card3 {
+    width: 250px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    background-color: white;
+}
+
+#beginner-courses img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+#beginner-courses h4 {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+#beginner-courses p {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+
+/* Course at a Glance */
+#course-glance {
+    padding: 30px;
+}
+
+#course-glance ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 25px;
+}
+
+#course-glance li {
+    font-size: 15px;
+}
+
+/* Total Study Time */
+#total-study-time {
+    padding: 30px;
+    background-color: #f2f6fc;
+}
+
+#total-study-time p {
+    font-size: 16px;
+    font-weight: bold;
+}
