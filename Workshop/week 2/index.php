@@ -237,8 +237,7 @@
 	    $AI_section,
 	    $Google_section,
 	    $Trending_section
-	);
-	echo count($featuredCourses);	
+	);	
 		
 	$beginnerCourses = array_filter(
 	    $featuredCourses,
@@ -424,7 +423,7 @@
 					</article>
 					</div>
 					<audio controls>
-						<source src="media/podcast.mp3" type="audio/mp3">
+						<source src="media/podcast.mp3" type="audio/mpeg">
 							Your browser does not support HTML audio.
 					</audio>
 				</div>
