@@ -16,6 +16,10 @@
 require_once 'functions.php';
 require_once 'connect.php';
 
+$search = trim($_GET['search'] ?? '');
+
+$searchTerm = '%' . $search . '%';
+
 // AI Section
 $stmt = $pdo->prepare("
     SELECT
@@ -28,10 +32,13 @@ $stmt = $pdo->prepare("
         'Learning Plan' AS category
     FROM wp_ai_courses
     WHERE category_id = 1
+    AND course_title LIKE :search
     ORDER BY course_id ASC
 ");
 
-$stmt->execute();
+$stmt->execute([
+    'search' => $searchTerm
+]);
 
 $AI_section = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -52,10 +59,13 @@ $stmt = $pdo->prepare("
     FROM wp_google_courses c
     INNER JOIN wp_providers p
         ON c.provider_id = p.provider_id
+    WHERE c.course_title LIKE :search
     ORDER BY c.id ASC
 ");
 
-$stmt->execute();
+$stmt->execute([
+    'search' => $searchTerm
+]);
 
 $Google_section = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -78,10 +88,13 @@ $stmt = $pdo->prepare("
     FROM wp_trending_courses c
     INNER JOIN wp_providers p
         ON c.provider_id = p.provider_id
+    WHERE c.course_title LIKE :search
     ORDER BY c.id ASC
 ");
 
-$stmt->execute();
+$stmt->execute([
+    'search' => $searchTerm
+]);
 
 $trendingCourses = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -135,11 +148,21 @@ $featuredCourses = array_merge(
 						<li><a href="admin.php">Admin</a></li>
 				</ul>
 
-				<form class="search-bar">
-					<input type="search" placeholder="What do you want to learn? " id="text-bar">
-					<button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-					
-				</form>
+				<form class="search-bar" method="GET" action="index.php">
+
+    <input
+        type="search"
+        name="search"
+        placeholder="What do you want to learn?"
+        id="text-bar"
+        value="<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8') ?>"
+    >
+
+    <button type="submit">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+
+</form>
 			</div>
 
 			<div class="nav-icons">
@@ -157,6 +180,30 @@ $featuredCourses = array_merge(
 
 		</nav>
 	</header>
+
+	<?php if ($search !== ''): ?>
+
+    <p class="search-message">
+
+        <?php if (
+            empty($AI_section) &&
+            empty($Google_section) &&
+            empty($trendingCourses)
+        ): ?>
+
+            No courses found matching
+            "<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8') ?>".
+
+        <?php else: ?>
+
+            Search results for:
+            "<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8') ?>"
+
+        <?php endif; ?>
+
+    </p>
+
+<?php endif; ?>
 
 		<div class="greeting">
 			<h3>Welcome, Gloria</h3>
@@ -182,7 +229,7 @@ $featuredCourses = array_merge(
 	            <?php foreach ($AI_section as $AI): ?>
 
 	                <a href="course.php">
-	                    <div class="card1">
+	                    <div class="card1 searchable-course">
 
 	                        <img
 	                            src="<?= htmlspecialchars($AI['image'], ENT_QUOTES, 'UTF-8') ?>"
@@ -224,7 +271,7 @@ $featuredCourses = array_merge(
 
             <?php foreach ($Google_section as $google): ?>
 
-                <div class="card2">
+                <div class="card2 searchable-course">
 
                     <img
                         src="<?= htmlspecialchars($google['image'], ENT_QUOTES, 'UTF-8') ?>"
@@ -296,7 +343,7 @@ $featuredCourses = array_merge(
 
                         <?php foreach ($courses as $course): ?>
 
-                            <div class="card3">
+                            <div class="card3 searchable-course">
 
                                 <img
                                     src="<?= htmlspecialchars($course['image'], ENT_QUOTES, 'UTF-8') ?>"
@@ -405,6 +452,22 @@ $featuredCourses = array_merge(
 			</div>
 		</section>
 
+		</main>
+
+	<footer>
+		<p>© 2026 Coursera Inc. All rights reserved.</p>
+		<ul class="social-links">
+				<li><a href="https://www.facebook.com/"><i class="fa-brands fa-square-facebook"></i></a></li>
+				<li><a href="https://www.linkedin.com/login/"><i class="fa-brands fa-linkedin"></i></a></li>
+				<li><a href="https://x.com/?lang=en"><i class="fa-brands fa-square-x-twitter"></i></a></li>
+				<li><a href="https://www.youtube.com/"><i class="fa-brands fa-square-youtube"></i></a></li>
+				<li><a href="https://www.instagram.com/?hl=en"><i class="fa-brands fa-square-instagram"></i></a></li>
+			</ul>
+	</footer>
+
+
+</body>
+</html>
 
 	<!-- 	
 <section id="beginner-courses">
@@ -499,17 +562,4 @@ $featuredCourses = array_merge(
 
 --->
 
-	</main>
-
-	<footer>
-		<p>© 2026 Coursera Inc. All rights reserved.</p>
-		<ul class="social-links">
-				<li><a href="https://www.facebook.com/"><i class="fa-brands fa-square-facebook"></i></a></li>
-				<li><a href="https://www.linkedin.com/login/"><i class="fa-brands fa-linkedin"></i></a></li>
-				<li><a href="https://x.com/?lang=en"><i class="fa-brands fa-square-x-twitter"></i></a></li>
-				<li><a href="https://www.youtube.com/"><i class="fa-brands fa-square-youtube"></i></a></li>
-				<li><a href="https://www.instagram.com/?hl=en"><i class="fa-brands fa-square-instagram"></i></a></li>
-			</ul>
-	</footer>
-</body>
-</html>
+	

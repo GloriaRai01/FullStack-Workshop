@@ -1,6 +1,5 @@
 <?php
 require __DIR__ . '/connect.php';
-require __DIR__ . '/functions.php';
 
 // Available course section tables
 $tables = [
@@ -306,7 +305,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <title>Edit Course</title>
 
-    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -325,7 +324,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     <?php endif; ?>
 
-    <form method="post">
+    <form method="post" enctype="multipart/form-data">
 
         <label>Course Section</label>
 
@@ -442,25 +441,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <p>Current Course Image:</p>
 
-        <?php if (!empty($image)): ?>
+<?php if (!empty($image)): ?>
 
-            <img
-                src="<?= htmlspecialchars($image) ?>"
-                alt="Current course image"
-                width="150"
-            >
+    <img
+        src="<?= htmlspecialchars($image) ?>"
+        alt="Current course image"
+        width="150"
+    >
 
-        <?php endif; ?>
+<?php endif; ?>
 
-        <label for="image">Course Image Path</label>
+<label for="file">Upload New Image (optional, maximum 2 MB)</label>
 
-        <input
-            type="text"
-            id="image"
-            name="image"
-            value="<?= htmlspecialchars($image) ?>"
-            required
-        >
+<input
+    type="file"
+    id="file"
+    name="file"
+    accept="image/jpeg,image/png,image/webp"
+>
 
         <label for="alt">Image Alt Text</label>
 

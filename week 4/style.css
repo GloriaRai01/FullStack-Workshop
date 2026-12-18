@@ -1462,3 +1462,108 @@ footer p{
         gap: 8px;
     }
 }
+
+/* =================================
+   ADMIN SEARCH FORM
+================================= */
+
+.admin-search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.admin-search-form input,
+.admin-search-form select {
+    padding: 12px;
+    border: 1px solid #cbd3df;
+    border-radius: 7px;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+}
+
+.admin-search-form input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.admin-search-form button {
+    padding: 12px 20px;
+    background: var(--coursera-blue);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.admin-search-form > a {
+    padding: 12px;
+    color: var(--coursera-blue);
+    text-decoration: none;
+}
+
+/* =================================
+   ADMIN PAGINATION
+================================= */
+
+.admin-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 35px 0 15px;
+}
+
+.admin-pagination a {
+    padding: 10px 15px;
+    border: 1px solid #d5dce5;
+    border-radius: 6px;
+    color: var(--coursera-blue);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.admin-pagination a:hover,
+.admin-pagination a.active {
+    background: var(--coursera-blue);
+    color: white;
+}
+
+.admin-results-count {
+    text-align: center;
+    color: var(--dark-grey);
+    font-size: 0.85rem;
+    margin-bottom: 25px;
+}
+
+.no-results {
+    padding: 30px;
+    text-align: center;
+    color: var(--dark-grey);
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+
+    .admin-search-form {
+        flex-direction: column;
+    }
+
+    .admin-search-form input,
+    .admin-search-form select,
+    .admin-search-form button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}
+
+.search-message {
+    text-align: center;
+    margin: 25px auto;
+    font-size: 16px;
+    font-weight: 500;
+}

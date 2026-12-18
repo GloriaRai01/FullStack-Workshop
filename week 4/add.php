@@ -109,6 +109,84 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Please select a valid trending category.';
     }
 
+// SECURE IMAGE UPLOAD VALIDATION
+
+$maxSize = 2 * 1024 * 1024; // 2 MB
+
+$allowed = [
+    'image/jpeg' => 'jpg',
+    'image/png' => 'png',
+    'image/webp' => 'webp'
+];
+
+$uploadedPath = null;
+$image = null;
+$mime = null;
+
+$file = $_FILES['file'] ?? null;
+
+// Check whether a file was selected
+if ($file === null || $file['error'] === UPLOAD_ERR_NO_FILE) {
+
+    $errors[] = 'Please select a course image.';
+
+} elseif ($file['error'] !== UPLOAD_ERR_OK) {
+
+    $errors[] = 'The upload failed. Please try again.';
+
+} elseif ($file['size'] > $maxSize) {
+
+    $errors[] = 'File is too large. Maximum size is 2 MB.';
+
+} elseif ($file['size'] <= 0) {
+
+    $errors[] = 'The uploaded file is empty.';
+
+} else {
+
+    // Check the REAL MIME type, not the filename extension
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+
+    $mime = $finfo->file($file['tmp_name']);
+
+    if (!isset($allowed[$mime])) {
+
+        $errors[] = 'Only JPG, PNG and WEBP images are allowed.';
+
+        $mime = null;
+
+    } elseif (getimagesize($file['tmp_name']) === false) {
+
+        $errors[] = 'The uploaded file is not a valid image.';
+
+        $mime = null;
+    }
+}
+
+// MOVE IMAGE ONLY IF VALIDATION PASSES
+
+if (!$errors && $mime !== null) {
+
+    // Generate a random filename
+    $filename = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
+
+    // Physical upload location
+    $uploadedPath = __DIR__ . '/uploads/' . $filename;
+
+    // Move uploaded image
+    if (!move_uploaded_file($file['tmp_name'], $uploadedPath)) {
+
+        $errors[] = 'The image could not be saved.';
+
+        $uploadedPath = null;
+
+    } else {
+
+        // Relative path saved in database
+        $image = 'uploads/' . $filename;
+    }
+}
+
     if (!$errors) {
 
         try {
@@ -238,6 +316,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
+            if ($uploadedPath !== null && is_file($uploadedPath)) {
+    unlink($uploadedPath);
+}
 
             error_log($e->getMessage());
             $errors[] = 'The course could not be saved. Please try again.';
@@ -253,7 +334,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Course</title>
-    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -271,7 +352,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     <?php endif; ?>
 
-    <form method="post">
+    <form method="post" enctype="multipart/form-data">
 
         <label for="type">Course Section</label>
         <select name="type" id="type" required>
@@ -331,9 +412,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input type="number" id="length" name="length"
                min="1" value="<?= htmlspecialchars($length) ?>" required>
 
-        <label for="image">Course Image Path</label>
-        <input type="text" id="image" name="image"
-               value="<?= htmlspecialchars($image) ?>" required>
+        <label for="file">Course Image (JPG, PNG or WEBP, maximum 2 MB)</label>
+
+        <input
+            type="file"
+            id="file"
+            name="file"
+            accept="image/jpeg,image/png,image/webp"
+            required
+        >
 
         <label for="alt">Image Alt Text</label>
         <input type="text" id="alt" name="alt"
